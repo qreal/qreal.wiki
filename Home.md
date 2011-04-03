@@ -1,1 +1,0 @@
-Sanity is for the weak!
