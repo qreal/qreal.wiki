@@ -1,1 +1,1 @@
-Welcome to the qreal wiki!
+Sanity is for the weak!
