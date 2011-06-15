@@ -20,6 +20,7 @@
 ### Процесс
 * [[Багтрекер]]
 * [[Стайлгайд]]
+
 ***
 
 [QReal:Robots (сборка под Windows, версия 1.0.1)](https://github.com/qreal/qreal/wiki/files/versions/QReal-Robots-1.0.1.zip)
