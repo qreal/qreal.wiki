@@ -23,4 +23,7 @@
 
 ***
 
-[[QReal:Robots (сборка под Windows, версия 1.0.1) https://github.com/qreal/qreal/wiki/QReal-Robots-1.0.1.zip]]
+[QReal:Robots (сборка под Windows, версия 1.0.1)](https://github.com/qreal/qreal/wiki/QReal-Robots-1.0.1.zip)
+[QReal:Robots (сборка под Linux, версия 1.0.2)](https://github.com/qreal/qreal/wiki/QReal-Robots-1.0.2.tar.gz)
+[QReal:Robots (сборка под Linux x64, версия 1.0.2)](https://github.com/qreal/qreal/wiki/QReal-Robots-1.0.2-x64.tar.gz)
+
