@@ -23,4 +23,4 @@
 
 ***
 
-[QReal:Robots (сборка под Windows, версия 1.0.1)]([[files/QReal-Robots-1.0.1.zip]])
+QReal:Robots (сборка под Windows, версия 1.0.1) [[files/QReal-Robots-1.0.1.zip]]
