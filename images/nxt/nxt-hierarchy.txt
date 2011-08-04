@@ -1,0 +1,21 @@
+QReal:Robots
+|_ nxt-tools
+   |_ gnuarm
+      |_ bin
+      |_  ...
+   |_ libnxt
+      |_ fwflash 
+      |_ lms_arm_nbcnxc_107.rfw
+      |_  ...
+   |_ nexttool
+      |_ NeXTTool
+   |_ nxtOSEK
+      |_ ecrobot
+      |_ toppers_osek
+      |_ lejos_nxj
+      |_  ...
+   |_ flash.sh
+   |_ upload.sh
+|_ qrgui
+|_ plugins
+|_ ...
