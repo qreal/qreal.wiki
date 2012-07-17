@@ -14,7 +14,7 @@
 ### Пользовательская документация
 * [[Создание нового визуального языка]]
 * [[Задание ограничений на язык]]
-* [Описание языка ограничений (doc-файл)](https://github.com/qreal/qreal/wiki/ConstraintsEditor(description).doc)  
+* [Описание языка ограничений (doc-файл)](https://github.com/qreal/qreal/wiki/ConstraintsEditor_description.doc)  
 
 ### Техническая документация
 * [[Скриншоты]]
