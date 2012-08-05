@@ -19,18 +19,18 @@
 
 ## Примеры
 ### Простой тест
-img1
+![simple](https://github.com/qreal/qreal/wiki/images/gui-testing/simple_test.png)
 
 ### Просто юнит-тест
-img2
+![simple_unit](https://github.com/qreal/qreal/wiki/images/gui-testing/simple_unit_test.png)
 
 ### Юнит-тест с unittest.TestCase и текстовым выводом (default unittest output)
-img3
+![simple_unittest](https://github.com/qreal/qreal/wiki/images/gui-testing/simple_with_unittest.png)   
 Добавление import unittest обязательно. Текстовый отчёт будет выводится в консоль.
 
 ### Использование других видов отчётов
 **HTMLTestRunner**. Чтобы получить отчёт в виде .html файла ([пример](http://tungwaiyip.info/software/sample_test_report.html)) нужно:   
-- сделать import HTMLTestRunner, предварительно положив HTMLTestRunner.py в папку, где расположен тест (либо корректно поправить пути)   
+- сделать import HTMLTestRunner, предварительно положив HTMLTestRunner.py в папку, где расположен тест (либо корректно добавить пути, например, sys.path.append('/some/path'))   
 - выбрать тесткейс, файл для отчёта (пример использует файлы предыдущего), настроить runner и запустить тесты   
 suite = unittest.TestLoader().loadTestsFromTestCase(FirstTests)   
 outfile = open("report.html", "w")   
