@@ -26,9 +26,9 @@
 # Расположение кода с тестами
 При тестировании классов, находящихся в модуле **qrgui**, свой код необходимо размещать в проекте **qrguiTest** в папке **unitTests**. Таким образом, эти заголовочные файлы и файлы с исходном кодом необходимо добавлять в _**qrgui/unitTests/unitTests.pri**_ (qrguiTest/unitTests/unitTests.pri в браузере проектов QtCreator'а). Полностью аналогичная ситуация обстоит и с тестами для **qrxc**. Соответствующий код нужно добавлять в _**qrxc/unitTests/unitTests.pri**_ (qrxcTest/unitTests/unitTests.pri).
 
-При тестирования **qrkernel**, **qrutils**, **qrrepo**, **qrmc** и **плагинов**, свой код необходимо класть в проект _**qrtest/unitTests/unitTests.pro**_, соблюдая при этом корректное размещение по подкаталогам и прочие правила, написанные ниже. Например, тесты для класса **Exception** в **qrkernel/exception/exception.h** должны лежать в папке _**qrtest/unitTests/qrkernelTests/exception**_, а тесты для класса **BlockParser** в **plugins/blockDiagram/visualDebugSupport/interpreter/blockParser.h** должны лежать в папке _**qrtest/unitTests/visualDebugSupportPluginTests/interpreter**_.
+При тестирования **qrkernel**, **qrutils**, **qrrepo**, **qrmc** и **плагинов**, свой код необходимо класть в проект _**qrtest/unitTests/unitTests.pro**_, соблюдая при этом корректное размещение по подкаталогам и прочие правила, написанные ниже. Например, тесты для класса **Exception** в _qrkernel/exception/exception.h_ должны лежать в папке _qrtest/unitTests/qrkernelTests/exception_, а тесты для класса **BlockParser** в _plugins/blockDiagram/visualDebugSupport/interpreter/blockParser.h_ должны лежать в папке _qrtest/unitTests/visualDebugSupportPluginTests/interpreter_.
 
-**Замечание:** для того, чтобы тестирование какого-либо плагина было возможно, необходимо добавить его исходные файлы в проект _**qrtest/qrSources**_, собирающий статическую библиотеку из всего, что есть в проекте **qreal** (за исключением qrgui и qrxc). Это можно сделать путём добавления строчки `include(path/to/your/plugin.pro)` в _**qrtest/qrSources/qrSources.pro**_ перед аналогичными строками для **qrkernel**, **qrutils** и т.п. Также **важно**, чтобы пути до исходных файлов в проектном файле подключаемого плагина начинались с **$$PWD**. Иначе они не смогут быть скопированы корректным образом средствами qmake в qrSources.pro и не будут добавлены в собираемую библиотеку, а, значит, при сборке проекта unitTests возникнет undefined reference.
+**Замечание:** для того, чтобы тестирование какого-либо плагина было возможно, необходимо добавить его исходные файлы в проект _**qrtest/qrSources**_, собирающий статическую библиотеку из всего, что есть в проекте **qreal** (за исключением qrgui и qrxc). Это можно сделать путём добавления строчки `include(path/to/your/plugin.pro)` в _qrtest/qrSources/qrSources.pro_ перед аналогичными строками для **qrkernel**, **qrutils** и т.п. Также **важно**, чтобы пути до исходных файлов в проектном файле подключаемого плагина начинались с **$$PWD**. Иначе они не смогут быть скопированы корректным образом средствами qmake в qrSources.pro и не будут добавлены в собираемую библиотеку, а, значит, при сборке проекта unitTests возникнет undefined reference.
 
 # Как писать тесты?
 Для более подробного ознакомления:   
@@ -50,6 +50,76 @@
 Таким образом для метода `void doSmth(int a, int b)` в новом классе должна быть строка `MOCK_METHOD2(doSmth, void(int a, int b))`. QtCreator может такой синтаксис считать ошибочным, это нормально.   
 **-** после этого в файле с тестами сделать _include_ этого нового класса, сделать объект этого класса, задать его предполагаемое поведение, далее написать код самого теста. При уничтожении мок-объекта gmock проверит правильность его поведения.
 
+# Живой пример создания теста
+Допустим мы хотим протестировать класс `utils::ExpressionsParser`, находящийся в _qrutils/expressionsParser/expressionsParser.h_. Как видно из конструктора, ему нужен указатель на объект класса `qReal::ErrorReporterInterface`, который нужен для учёта ошибок при разборе выражений. Нас же в данном тесте его логика работы совершенно не интересует, к тому же, чтобы получить экземпляр такого класса нужно постараться. Можно, конечно, подставить `NULL` в конструктор, но это неправильно, т.к. ошибочные случаи тоже необходимо тестировать. Поэтому нужно создать мок-объект класса `qReal::ErrorReporterInterface` и использовать его. Начнём с него.
+
+Во-первых, создадим файл _qrtest/unitTests/mocks/grgui/toolPluginInterface/usedInterface/errorReporterMock.h_, согласно рекомендациям по написанию тестов, приведённой ниже (все моки кладутся в папку mocks с сохранением пути). Во-вторых, сделаем мок по инструкции выше. Получили следующее:   
+```
+class ErrorReporterMock : public qReal::ErrorReporterInterface {   
+public:    
+    MOCK_METHOD2(addInformation, void(QString const &message, qReal::Id const &position));   
+    MOCK_METHOD2(addWarning, void(QString const &message, qReal::Id const &position));   
+    MOCK_METHOD2(addError, void(QString const &message, qReal::Id const &position));   
+    MOCK_METHOD2(addCritical, void(QString const &message, qReal::Id const &position));   
+
+    MOCK_METHOD0(clear, void());   
+    MOCK_METHOD0(clearErrors, void());   
+    MOCK_METHOD0(wereErrors, bool());   
+};
+```
+Далее создадим фиксчуру для нашего теста. Для этого создаём файл _qrtest/unitTests/qrutilsTests/expressionsParser/expressionParserTest.h_ и пишем туда следующее:   
+```
+class ExpressionParserTest : public testing::Test {
+
+protected:
+    virtual void SetUp();
+
+    virtual void TearDown();
+
+    utils::ExpressionsParser *mParser;
+    ErrorReporterMock mErrorReporter;
+};
+```
+Всё объявлено `protected` для того, чтобы можно было отнаследоваться от этой фиксчуры и сделать что-то новое. Видим виртуальные методы `SetUp()` и `TearDown()`, а также поля самого парсера и мока докладчика об ошибках. Объекты мок-класса нельзя создавать при помощи оператора `new`, потому что подсчёт количества вызовов определённого метода и прочие проверки происходят при вызове деструктора для этого объекта. Теперь перейдём непосредственно к заданию начальной конфигурации и очистки ресурсов в конце, а также к созданию самих тестов.
+
+Для этого требуется создать файл _qrtest/unitTests/qrutilsTests/expressionsParser/expressionParserTest.cpp_. В нём сначала определим `SetUp()` и `TearDown()` следующим образом:   
+```
+void ExpressionParserTest::SetUp() {
+    mParser = new ExpressionsParser(&mErrorReporter);
+}
+
+void ExpressionParserTest::TearDown() {
+    delete mParser;
+}
+```
+Таким образом, мы обеспечиваем новый чистый парсер и докладчик об ошибках для каждого теста. Перейдём к написанию самих тестов. Допустим, мы хотим проверить, считает ли парсер выражения вообще. Тогда нужно написать следующую функцию:   
+```
+TEST_F(ExpressionParserTest, expressionCalculationTest) {
+    QString const stream = "(2 + 2) * 3 + 4";
+    int pos = 0;
+
+    EXPECT_EQ(mParser->parseExpression(stream, pos).property("Number").toInt(), 16);
+}
+```
+Разберём данный тест поподробнее. Функцию `TEST_F()` мы обязаны использовать при наличии фиксчуры. **ExpressionParserTest** -- это название группы тестов и, по совместительству, название фиксчуры. **expressionCalculationTest** -- название самого теста, которое говорит нам о том, что будет тестироваться вычислеине значения выражения. `EXPECT_EQ(*, *)` проверяет, равны ли первый и второй аргумент. Также видим, что аргументы расставлены согласно рекомендациям, т.е. сначала результат работы тестируемого класса, потом желаемое значение.
+
+Теперь напишем тест с использованием мока докладчика, т.е. подсунем в парсер выражение с синтаксической ошибкой.
+```
+TEST_F(ExpressionParserTest, parseErrorTest2) {
+    EXPECT_CALL(mErrorReporter, addCritical(_, _)).Times(Exactly(1));
+
+    QString const stream = "2**2";
+    int pos = 0;
+
+    mParser->parseExpression(stream, pos);
+}
+```
+Опять видим функцию `TEST_F()`, название группы тестов _ExpressionParserTest_ и название теста _parseErrorTest2_. Далее идёт важный момент: всё предполагаемое поведение мок-объектов необходимо описывать _**до**_ реального использования этих обектов. Поэтому сразу пишем о том, что ждём `EXPECT_CALL()` у объекта **mErrorReporter** вызова метода **addCritical** с любыми параметрами ( _ - ознает любое значение) при этом ровно 1 раз `Times(Exactly(1))`. При этом ещё необходимо вверху дописать, чтобы использовать данную функциональность так, как написано:
+```
+using ::testing::Exactly;
+using ::testing::_;
+```
+
 # Рекомендации по оформлению тестов
 - На код тестов распространяются общие правила styleguide
 - Название тестовых групп, фиксчур должны иметь в самом конце суффикс слово "Test". Из названия теста должно быть ясно, что тестируется, например, если тестируется метод, то название должно копировать название метода и иметь суффикс "Test".
@@ -61,3 +131,4 @@
 - Если для нескольких тестов используются одинаковые константы, то можно их вынести в пространство _qrTest_.
 - Тесты со сложной логикой работы необходимо снабжать комментариями как к самому методу `TEST()` или `TEST_F()`, так внутри самого теста.
 - Мок-классы следует снабжать суффиксом "Mock" и класть в папку _qrtest/mocks_, сохраняя при этом для удобства каталожную структуру пути до исходного класса. Например, если мы хотим создать мок-класс для класса, находящегося в файле a/b/c/d.h, то создаём файл qrtest/a/b/c/dMock.h и следуем инструкциям по созданию мок-класса.
+- При использовании `ASSERT_*` и `EXPECT_*` в случае сравнения двух значений всегда первым аргументом должно быть то, что получилось в результате работы, а вторым -- желаемое идеальное значение.
