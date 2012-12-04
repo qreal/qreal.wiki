@@ -1,4 +1,4 @@
-// redraw in rectangular good segment by the second squarize method.
+﻿// redraw in rectangular good segment by the second squarize method.
 // void specialSquarizeSegment(int /**< The interval's start position in the mLine */, bool /**< change on horizontal-vertical-horizontal */ = true);
 // redraw in rectangular good link by the second squarize method
 // void specialSquarizeLink();
