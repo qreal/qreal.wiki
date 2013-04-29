@@ -14,7 +14,7 @@
 ### Пользовательская документация
 * [[Создание нового визуального языка]]
 * [Описание метаязыка (doc-файл)](https://github.com/qreal/qreal/wiki/Metaeditor_description.doc)  
-* [Описание редактора форм (doc-файл)](https://github.com/qreal/qreal/wiki/Shapeeditor_description.doc)  
+* [[Описание редактора форм]]  
 * [[Задание ограничений на язык]]
 * [Описание языка ограничений (doc-файл)](https://github.com/qreal/qreal/wiki/ConstraintsEditor_description.doc)  
 
