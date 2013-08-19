@@ -22,4 +22,4 @@
 * Идём в https://sites.google.com/site/qrealrobots/file-cabinet, тыкаем на Add link, в качестве ссылки указываем http://qreal.ru/downloadCounter.html?target=<то, что мы указали в downloadCounter.html в качестве ключа таблицы ссылок>, например, http://qreal.ru/downloadCounter.html?target=QRealRobots-2.4.0-windows-installer, в качестве Text to display пишем QReal:Robots <номер версии>, в качестве описания что-нибудь вроде "Автоматический инсталлятор для Windows", по аналогии с существующими ссылками. И так 4 раза
 * Идём в https://sites.google.com/site/qrealrobots/project-updates, тыкаем на New post, пишем новость с названием QReal:Robots <номер версии> и содержанием, близким к содержимому чейнджлога
 * Идём в https://plus.google.com/u/0/communities/116542272855481502925, добавляем анонс новой версии, в свободной форме, но со ссылкой на новость (и, желательно, со ссылкой на скачивание)
-* Коммитим изменения в оба репозитория
+* Коммитим изменения в оба репозитория (не забываем, что в qreal можно коммитить только в отдельную ветку, и потом делать пуллреквест)
