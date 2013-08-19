@@ -1,0 +1,25 @@
+Для этого требуется:
+* Исходники QReal и nxt-tools (репозитории https://github.com/qreal/qreal и https://github.com/qreal/tools)
+* BitRock InstallBuilder (http://installbuilder.bitrock.com/download-installbuilder-for-qt-step-2.html, качать BitRock InstallBuilder 8 for Qt - Professional)
+* Лицензия для BitRock InstallBuilder, которую нам любезно предоставили его разработчики (попросить у Знающих Людей)
+* Интерпретатор F# (если установлена Visual Studio 2010 и выше, то он и так есть, где-нибудь вроде "C:\Program Files (x86)\Microsoft SDKs\F#\3.0\Framework\v4.0"), если нет, http://research.microsoft.com/en-us/projects/fsharp/
+* Исполняемые файлы BitRock InstallBuilder и интерпретатора F# должны быть в путях (например, папки "C:\Program Files (x86)\BitRock InstallBuilder for Qt 8.5.1\bin" и "C:\Program Files (x86)\Microsoft SDKs\F#\3.0\Framework\v4.0"
+
+Порядок действий:
+* Пишем список изменений текущего релиза в https://github.com/qreal/qreal/blob/master/plugins/robots/editor/doc/changelog.txt
+* Продвигаем версию в документации (<https://github.com/qreal/qreal/blob/master/plugins/robots/editor/doc/html/version.js>) и в коде (<https://github.com/qreal/qreal/blob/master/plugins/robots/robotsInterpreter/customizer.cpp>)
+* Собираем версию в конфигурации release (qmake CONFIG-=debug CONFIG+=release qrealRobots.pro && mingw32-make -j8)
+* Копируем nxt-tools из https://github.com/qreal/tools/tree/master/nxt-tools-windows в папку bin/nxt-tools
+* Убеждаемся, что концы строк в файле nxt-tools/uplad.sh в линуксовом стиле (\n), правим при необходимости (например, notepad++, search and replace \r\n на \n)
+* Запускаем сборку инсталлятора (https://github.com/qreal/qreal/blob/master/installer/buildRobots.bat), указывая скрипту как параметр номер собираемой версии. Например, buildRobots 2.4.0
+* Если всё хорошо, в папке installer должны появиться 4 собранных инсталлятора
+* Выкладываем собранные инсталляторы куда-нибудь в общедоступное место (Google Drive, например, только не забываем расшарить)
+* Правим https://github.com/qreal/tools/blob/master/siteScripts/downloadCounter.html, добавляя в массив linksMap ссылки на новые инсталляторы, по аналогии с уже существующими
+* Меняем ссылку linksMap["latest"] или linksMap["experimental"] там же
+* Заливаем поправленный downloadCounter.html на хостинг neon.locum.ru с именем пользователя hosting_jzuken и паролем, который можно спросить у Знающих Людей, в папку ~/projects/qreal/htdocs. Для заливания можно пользоваться тулом http://winscp.net/eng/docs/lang:ru
+* Идём на сайт http://robots.qreal.ru/, логинимся там (ссылка "Войти" снизу, на которую иногда надо нажать несколько раз, чтобы что-то произошло), убеждаемся, что есть права на редактирование, которые можно получить у Знающих Людей.
+* Правим штуку с кнопкой "Скачать" слева, саму кнопку трогать не надо, а вот текст под ней подправляем
+* Идём в https://sites.google.com/site/qrealrobots/file-cabinet, тыкаем на Add link, в качестве ссылки указываем http://qreal.ru/downloadCounter.html?target=<то, что мы указали в downloadCounter.html в качестве ключа таблицы ссылок>, например, http://qreal.ru/downloadCounter.html?target=QRealRobots-2.4.0-windows-installer, в качестве Text to display пишем QReal:Robots <номер версии>, в качестве описания что-нибудь вроде "Автоматический инсталлятор для Windows", по аналогии с существующими ссылками.
+* Идём в https://sites.google.com/site/qrealrobots/project-updates, тыкаем на New post, пишем новость с названием QReal:Robots <номер версии> и содержанием, близким к содержимому чейнджлога
+* Идём в https://plus.google.com/u/0/communities/116542272855481502925, добавляем анонс новой версии, в свободной форме, но со ссылкой на новость (и, желательно, со ссылкой на скачивание)
+* Коммитим изменения в оба репозитория
