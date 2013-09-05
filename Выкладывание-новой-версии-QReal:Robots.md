@@ -11,6 +11,7 @@
 * Собираем версию в конфигурации release (qmake CONFIG-=debug CONFIG+=release qrealRobots.pro && mingw32-make -j8)
 * Копируем nxt-tools из https://github.com/qreal/tools/tree/master/nxt-tools-windows в папку bin/nxt-tools
 * Убеждаемся, что концы строк в файле nxt-tools/uplad.sh в линуксовом стиле (\n), правим при необходимости (например, notepad++, search and replace \r\n на \n)
+* Убираем лишние файлы из папки bin/plugins. Должны остаться robotsGenerator.dll, robotsInterpreter.dll, robotsMetamodel.dll
 * Запускаем сборку инсталлятора (https://github.com/qreal/qreal/blob/master/installer/buildRobots.bat), указывая скрипту как параметр номер собираемой версии. Например, buildRobots 2.4.0
 * Если всё хорошо, в папке installer должны появиться 4 собранных инсталлятора
 * Выкладываем собранные инсталляторы куда-нибудь в общедоступное место (Google Drive, например, только не забываем расшарить)
