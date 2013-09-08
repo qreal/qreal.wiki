@@ -14,6 +14,7 @@
 * Убираем лишние файлы из папки bin/plugins. Должны остаться robotsGenerator.dll, robotsInterpreter.dll, robotsMetamodel.dll
 * Запускаем сборку инсталлятора (https://github.com/qreal/qreal/blob/master/installer/buildRobots.bat), указывая скрипту как параметр номер собираемой версии. Например, buildRobots 2.4.0
 * Если всё хорошо, в папке installer должны появиться 4 собранных инсталлятора
+* Проверяем один из инсталляторов на чистой виртуалке: что QReal:Robots запускается и не содержит лишних кнопок на тулбаре.
 * Выкладываем собранные инсталляторы куда-нибудь в общедоступное место (Google Drive, например, только не забываем расшарить)
 * Правим https://github.com/qreal/tools/blob/master/siteScripts/downloadCounter.html, добавляя в массив linksMap ссылки на новые инсталляторы, по аналогии с уже существующими
 * Меняем ссылку linksMap["latest"] или linksMap["experimental"] там же
