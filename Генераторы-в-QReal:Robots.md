@@ -57,7 +57,7 @@ _sampleGeneratorPlugin.h:_
 	namespace sample {
 	
 	/// Plugin for generation code on Sample language
-	class TrikGeneratorPlugin : public RobotsGeneratorPluginBase
+	class SampleGeneratorPlugin : public RobotsGeneratorPluginBase
 	{
 		Q_OBJECT
 		Q_PLUGIN_METADATA(IID "qReal.robots.sampleGenerator.SampleGeneratorPlugin")
@@ -136,7 +136,7 @@ _sampleGeneratorPlugin.cpp:_
 	
 	QString SampleGeneratorPlugin::defaultFilePath(QString const &projectName) const
 	{
-		return QString("trik/%1/%1.qts").arg(projectName);
+		return QString("sample/%1/%1.qts").arg(projectName);
 	}
 	
 	QString SampleGeneratorPlugin::extension() const
