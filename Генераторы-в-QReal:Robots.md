@@ -6,7 +6,7 @@ QReal:Robots - платформа, которая в идеале должна �
 ## Как создать плагин-генератор
 Покажем примерные шаги для создания нового генератора на примере генератора в выдуманный язык _sample_.
 
-Все генераторы предлагается размещать в папке _plugins/robots/generators_. Создаем там папку с будущим генератором, в нашем случае _sampleGenerator_. С точки зрения плагинной системы QReal генератор ничем не будет отличаться от обычного тул-плагина. Поэтому на крайний случай всегда остается возможность написать генератор “с нуля” (в первое время в проекте так и было сделано, генераторов было всего два, на деле использовался один). Однако существует возможность сильно облегчить себе труд, воспользовавшись готовым фреймворком для генерации. Набор вспомогательных классов располагается в библиотеке _robotsGeneratorBase _в той же папке _plugins/robots/generators_. Поэтому предлагается сразу прилинковаться к этой библиотеке, а также включить путь до ее исходников в includepath. Отсюда .pro-файл (в нашем случае _sampleGenerator.pro_) будет выглядеть примерно так:
+Все генераторы предлагается размещать в папке _plugins/robots/generators_. Создаем там папку с будущим генератором, в нашем случае _sampleGenerator_. С точки зрения плагинной системы QReal генератор ничем не будет отличаться от обычного тул-плагина. Поэтому на крайний случай всегда остается возможность написать генератор “с нуля” (в первое время в проекте так и было сделано, генераторов было всего два, на деле использовался один). Однако существует возможность сильно облегчить себе труд, воспользовавшись готовым фреймворком для генерации. Набор вспомогательных классов располагается в библиотеке _robotsGeneratorBase_ в той же папке _plugins/robots/generators_. Поэтому предлагается сразу прилинковаться к этой библиотеке, а также включить путь до ее исходников в includepath. Отсюда .pro-файл (в нашем случае _sampleGenerator.pro_) будет выглядеть примерно так:
 
 	QT += widgets
 
@@ -43,4 +43,46 @@ QReal:Robots - платформа, которая в идеале должна �
 	SOURCES += \
 		# Some sources here
 
-Следующий шаг - создание главного класса тул-плагина, где будет описана, в некотором смысле, вся внешняя часть генератора (метаинформация плагина, пункты в меню и прочее), другими словами, все, кроме самого генератора. Предлагается наследовать такой класс не от _ToolPluginInterface_, как обычно, а от _RobotsGeneratorPluginBase_. Там уже реализованы некоторые методы взаимодействия с движком QReal, например, вывод сгенерированного кода в текстовую вкладку когда надо и т.д. Минимальные версии .h- и .cpp-файлов примерно такие:
+Следующий шаг - создание главного класса тул-плагина, где будет описана, в некотором смысле, вся внешняя часть генератора (метаинформация плагина, пункты меню и прочее), другими словами, все, кроме самого генератора. Предлагается наследовать такой класс не от _ToolPluginInterface_, как обычно, а от _RobotsGeneratorPluginBase_. Там уже реализованы некоторые методы взаимодействия с движком QReal, например, вывод сгенерированного кода в текстовую вкладку когда надо и т.д. Минимальные версии .h- и .cpp-файлов (в нашем случае _sampleGeneratorPlugin.h_ и _sampleGeneratorPlugin.cpp_) примерно такие:
+
+	#pragma once
+	
+	#include <robotsGeneratorPluginBase.h>
+	
+	namespace qReal {
+	namespace robots {
+	namespace generators {
+	namespace sample {
+	
+	/// Plugin for generation code on Sample language
+	class TrikGeneratorPlugin : public RobotsGeneratorPluginBase
+	{
+		Q_OBJECT
+		Q_PLUGIN_METADATA(IID "qReal.robots.sampleGenerator.SampleGeneratorPlugin")
+	
+	public:
+		SampleGeneratorPlugin();
+	
+		~SampleGeneratorPlugin() override;
+	
+		QList<qReal::ActionInfo> actions() override;
+	
+	private:
+		MasterGeneratorBase *masterGenerator() override;
+		void regenerateExtraFiles(QFileInfo const &newFileInfo) override;
+		QString defaultFilePath(QString const &projectName) const override;
+		QString extension() const override;
+		QString extDescrition() const override;
+		QString generatorName() const override;
+	
+		/// Action that launches code generator
+		QAction mGenerateCodeAction;
+
+		/// Translator object for this plugin
+		QTranslator mAppTranslator;
+	};
+	
+	}
+	}
+	}
+	}
