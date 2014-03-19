@@ -1,9 +1,9 @@
-# Генераторы в QReal:Robots
-
-## Проблема
+# Проблема
 QReal:Robots - платформа, которая в идеале должна поддерживать кучу разных роботических конструкторов. Соответственно этой потребности, должен существовать механизм максимально быстрого и простого создания генератора диаграммы в код на каком-либо языке. Данный мануал содержит информацию о текущей реализации механизма генерации кода в QReal:Robots с описанием процесса создания нового генератора. 
 
-## Как создать плагин-генератор
+# Как создать плагин-генератор
+
+## Первые шаги
 Покажем примерные шаги для создания нового генератора на примере генератора в выдуманный язык _sample_.
 
 Все генераторы предлагается размещать в папке _plugins/robots/generators_. Создаем там папку с будущим генератором, в нашем случае _sampleGenerator_. С точки зрения плагинной системы QReal генератор ничем не будет отличаться от обычного тул-плагина. Поэтому на крайний случай всегда остается возможность написать генератор “с нуля” (в первое время в проекте так и было сделано, генераторов было всего два, на деле использовался один). Однако существует возможность сильно облегчить себе труд, воспользовавшись готовым фреймворком для генерации. Набор вспомогательных классов располагается в библиотеке _robotsGeneratorBase_ в той же папке _plugins/robots/generators_. Поэтому предлагается сразу прилинковаться к этой библиотеке, а также включить путь до ее исходников в includepath. Отсюда .pro-файл (в нашем случае _sampleGenerator.pro_) будет выглядеть примерно так:
@@ -43,7 +43,9 @@ QReal:Robots - платформа, которая в идеале должна �
 	SOURCES += \
 		# Some sources here
 
-Следующий шаг - создание главного класса тул-плагина, где будет описана, в некотором смысле, вся внешняя часть генератора (метаинформация плагина, пункты меню и прочее), другими словами, все, кроме самого генератора. Предлагается наследовать такой класс не от _ToolPluginInterface_, как обычно, а от _RobotsGeneratorPluginBase_. Там уже реализованы некоторые методы взаимодействия с движком QReal, например, вывод сгенерированного кода в текстовую вкладку когда надо и т.д. Минимальные версии .h- и .cpp-файлов (в нашем случае _sampleGeneratorPlugin.h_ и _sampleGeneratorPlugin.cpp_) примерно такие:
+Следующий шаг - создание главного класса тул-плагина, где будет описана, в некотором смысле, вся внешняя часть генератора (метаинформация плагина, пункты меню и прочее), другими словами, все, кроме самого генератора. Предлагается наследовать такой класс не от _ToolPluginInterface_, как обычно, а от _RobotsGeneratorPluginBase_. Там уже реализованы некоторые методы взаимодействия с движком QReal, например, вывод сгенерированного кода в текстовую вкладку когда надо и т.д. Минимальные версии .h- и .cpp-файлов примерно такие:
+
+_sampleGeneratorPlugin.h:_
 
 	#pragma once
 	
@@ -85,4 +87,69 @@ QReal:Robots - платформа, которая в идеале должна �
 	}
 	}
 	}
+	}
+
+_sampleGeneratorPlugin.cpp:_
+
+	#include "sampleGeneratorPlugin.h"
+	
+	#include <QtWidgets/QApplication>
+	#include <QtCore/QFileInfo>
+	
+	#include "sampleMasterGenerator.h"
+	
+	using namespace qReal;
+	using namespace qReal::robots::generators;
+	using namespace sample;
+	
+	SampleGeneratorPlugin::SampleGeneratorPlugin()
+			: mGenerateCodeAction(nullptr)
+	{
+		mAppTranslator.load(":/sampleGenerator_" + QLocale::system().name());
+		QApplication::installTranslator(&mAppTranslator);
+	}
+	
+	SampleGeneratorPlugin::~SampleGeneratorPlugin()
+	{
+	}
+	
+	QList<ActionInfo> SampleGeneratorPlugin::actions()
+	{
+		mGenerateCodeAction.setText(tr("Generate Sample code"));
+		ActionInfo generateCodeActionInfo(&mGenerateCodeAction, "generators", "tools");
+		connect(&mGenerateCodeAction, SIGNAL(triggered()), this, SLOT(generateCode()));
+
+		return { generateCodeActionInfo };
+	}
+	
+	MasterGeneratorBase *SampleGeneratorPlugin::masterGenerator()
+	{
+		return new SampleMasterGenerator(*mRepo
+				, *mMainWindowInterface->errorReporter()
+				, mMainWindowInterface->activeDiagram());
+	}
+	
+	void SampleGeneratorPlugin::regenerateExtraFiles(QFileInfo const &newFileInfo)
+	{
+		Q_UNUSED(newFileInfo);
+	}
+	
+	QString SampleGeneratorPlugin::defaultFilePath(QString const &projectName) const
+	{
+		return QString("trik/%1/%1.qts").arg(projectName);
+	}
+	
+	QString SampleGeneratorPlugin::extension() const
+	{
+		return "smpl";
+	}
+	
+	QString SampleGeneratorPlugin::extDescrition() const
+	{
+		return tr("Sample Source File");
+	}
+	
+	QString SampleGeneratorPlugin::generatorName() const
+	{
+		return "Sample";
 	}
