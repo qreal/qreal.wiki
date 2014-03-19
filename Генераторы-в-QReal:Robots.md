@@ -77,9 +77,6 @@ _sampleGeneratorPlugin.h:_
 		QString extDescrition() const override;
 		QString generatorName() const override;
 	
-		/// Action that launches code generator
-		QAction mGenerateCodeAction;
-
 		/// Translator object for this plugin
 		QTranslator mAppTranslator;
 	};
@@ -103,7 +100,6 @@ _sampleGeneratorPlugin.cpp:_
 	using namespace sample;
 	
 	SampleGeneratorPlugin::SampleGeneratorPlugin()
-			: mGenerateCodeAction(nullptr)
 	{
 		mAppTranslator.load(":/sampleGenerator_" + QLocale::system().name());
 		QApplication::installTranslator(&mAppTranslator);
@@ -115,7 +111,7 @@ _sampleGeneratorPlugin.cpp:_
 	
 	QList<ActionInfo> SampleGeneratorPlugin::actions()
 	{
-		mGenerateCodeAction.setText(tr("Generate Sample code"));
+		QAction * const generateCodeAction = new QAction(tr("Generate Sample code"), this);
 		ActionInfo generateCodeActionInfo(&mGenerateCodeAction, "generators", "tools");
 		connect(&mGenerateCodeAction, SIGNAL(triggered()), this, SLOT(generateCode()));
 
