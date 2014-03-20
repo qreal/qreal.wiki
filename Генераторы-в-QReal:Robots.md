@@ -325,7 +325,7 @@ _sampleGeneratorCustomizer.cpp_:
 Понятно также, что такая ситуация относится к любому блоку, в котором можно написать целочисленное выражение. Для решения этой проблемы вместо примитивной подстановки вместо метки введено понятие _привязки_ (класс _Binding_ в библиотеке _robotsGeneratorBase_). Как этим воспользоваться? Вот, к примеру, код простого генератора блока "Задержка" в переиспользуемой реализации:
 
 	#include "timerGenerator.h"
-	#include "../generatorCustomizer.h"
+	#include "generatorCustomizer.h"
 	
 	using namespace qReal::robots::generators::simple;
 	
