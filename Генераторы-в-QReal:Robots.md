@@ -149,3 +149,73 @@ _sampleGeneratorPlugin.cpp:_
 	{
 		return "Sample";
 	}
+
+## Внутренняя инфраструктура
+
+На данный момент у нас полностью готова внешняя часть генератора. Переходим к реализации внутренней архитектуры. За инфраструктурную часть отвечают три класса:
+* Мастер-генератор
+* Кастомизатор
+* Фабрика
+
+### Мастер-генератор
+
+Это своего рода контроллер, управляющий всем процессом генерации. На самом деле, если не отходить от стандартной схемы генерации, то мастер-генератор получится очень маленьким в размерах: он всего-навсего должен уметь инстанциировать кастомизатор, а также решать, куда генерировать файл и говорить, поддерживает ли наш целевой язык _goto_ или что-то в этом роде для генерации неструктурированных диаграмм (пример такого случая реализован в генераторе для ТРИК). Как вариант, он может генерировать какие-либо дополнительные к самому коду файлы (как, например, мейкфайлы и .oil-файлы для nxtOSEK). Приведем здесь минимальную версию мастер-генератора для нашего случая:
+
+_sampleMasterGenerator.h_
+
+	#pragma once
+	
+	#include <masterGeneratorBase.h>
+	
+	namespace qReal {
+	namespace robots {
+	namespace generators {
+	namespace sample {
+	
+	/// Master generator implementation for Sample language
+	class SampleMasterGenerator : public MasterGeneratorBase
+	{
+	public:
+		SampleMasterGenerator(qrRepo::RepoApi const &repo
+				, ErrorReporterInterface &errorReporter
+				, Id const &diagramId);
+	
+	private:
+		GeneratorCustomizer *createCustomizer() override;
+		QString targetPath() override;
+		bool supportsGotoGeneration() const override;
+	};
+	
+	}
+	}
+	}
+	}
+
+_sampleMasterGenerator.cpp_
+
+	#include "sampleMasterGenerator.h"
+	#include "sampleGeneratorCustomizer.h"
+	
+	using namespace qReal::robots::generators::sample;
+	
+	SampleMasterGenerator::SampleMasterGenerator(qrRepo::RepoApi const &repo
+			, ErrorReporterInterface &errorReporter
+			, Id const &diagramId)
+		: MasterGeneratorBase(repo, errorReporter, diagramId)
+	{
+	}
+	
+	qReal::robots::generators::GeneratorCustomizer *SampleMasterGenerator::createCustomizer()
+	{
+		return new SampleGeneratorCustomizer(mRepo, mErrorReporter);
+	}
+	
+	QString SampleMasterGenerator::targetPath()
+	{
+		return QString("%1/%2.smpl").arg(mProjectDir, mProjectName);
+	}
+	
+	bool SampleMasterGenerator::supportsGotoGeneration() const
+	{
+		return false;
+	}
