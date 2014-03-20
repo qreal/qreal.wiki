@@ -219,3 +219,58 @@ _sampleMasterGenerator.cpp_
 	{
 		return false;
 	}
+
+### Кастомизатор
+
+Кастомизатор - следующий логический уровень управления генерацией. Кастомизатор предоставляет возможность декларативно описать некоторые (уже более продвинутые аспекты) генерации. 
+
+Например, кастомизатор позволяет определить семантику блоков с точки зрения потока управления, т.е. явно указать, что вот такой вот блок имеет семантику условного блока (т.е. от него должно отходить две связи, по одной из которых пойдет исполнение), такой вот блок имеет семантику распараллеливания, а другие - обыкновенную семантику с одним входом и одним выходом. На самом деле в базовой реализации (класс _GeneratorCustomizer_) уже задана семантика для стандартного набора блоков, так что такое расширение имеет смысл при реализации кардинально новой модели робота. 
+
+Как обязательная для реализации в каждом кастомизаторе фича - инстанциация следующего уровня управления процессом генерации - фабрики. На самом деле, опять же, если в генераторе не требуется поддержать кардинально новые фичи, то кастомизатор получится весьма минималистичным:
+
+_sampleGeneratorCustomizer.h_:
+
+	#pragma once
+	
+	#include <generatorCustomizer.h>
+	#include "sampleGeneratorFactory.h"
+	
+	namespace qReal {
+	namespace robots {
+	namespace generators {
+	namespace sample {
+
+	/// Generator customizer for Sample language generation process
+	class SampleGeneratorCustomizer : public GeneratorCustomizer
+	{
+	public:
+		SampleGeneratorCustomizer(qrRepo::RepoApi const &repo
+				, ErrorReporterInterface &errorReporter);
+	
+		GeneratorFactoryBase *factory() override;
+	
+	private:
+		SampleGeneratorFactory mFactory;
+	};
+	
+	}
+	}
+	}
+	}
+
+_sampleGeneratorCustomizer.cpp_:
+
+	#include "sampleGeneratorCustomizer.h"
+	
+	using namespace qReal::robots::generators::sample;
+	
+	SampleGeneratorCustomizer::SampleGeneratorCustomizer(qrRepo::RepoApi const &repo
+			, ErrorReporterInterface &errorReporter)
+		: mFactory(repo, errorReporter)
+	{
+	}
+	
+	qReal::robots::generators::GeneratorFactoryBase *SampleGeneratorCustomizer::factory()
+	{
+		return &mFactory;
+	}
