@@ -77,6 +77,9 @@ _sampleGeneratorPlugin.h:_
 		QString extDescrition() const override;
 		QString generatorName() const override;
 	
+		/// Action that launches code generator
+		QAction mGenerateCodeAction;
+	
 		/// Translator object for this plugin
 		QTranslator mAppTranslator;
 	};
