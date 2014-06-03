@@ -19,6 +19,7 @@
 * [Описание языка ограничений (doc-файл)](https://github.com/qreal/qreal/wiki/ConstraintsEditor_description.doc)  
 
 ### Техническая документация
+* [[Сборка проекта]]
 * [[Архитектура]]
 * [[Скриншоты]]
 * [[Импорт проекта QReal]]
