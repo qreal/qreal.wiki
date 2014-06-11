@@ -12,7 +12,7 @@
 * Собираем версию в конфигурации release (qmake CONFIG-=debug CONFIG+=release qrealRobots.pro && mingw32-make -j8)
 * Копируем nxt-tools из https://github.com/qreal/tools/tree/master/nxt-tools-windows в папку bin/nxt-tools
 * Убеждаемся, что концы строк в файле nxt-tools/uplad.sh в линуксовом стиле (\n), правим при необходимости (например, notepad++, search and replace \r\n на \n)
-* Запускаем сборку инсталлятора (https://github.com/qreal/qreal/blob/master/installer/buildRobots.bat), указывая скрипту как параметр номер собираемой версии. Например, buildRobots 2.4.0
+* Запускаем сборку инсталлятора (https://github.com/qreal/qreal/blob/master/installer/buildRobots.bat), указывая скрипту как параметры номер собираемой версии и имя главного .exe-файла. Например, buildRobots 2.4.0 trikStudio.
 * Если всё хорошо, в папке installer должны появиться 4 собранных инсталлятора
 * Проверяем один из инсталляторов на чистой виртуалке: что QReal:Robots запускается и не содержит лишних кнопок на тулбаре.
 * Выкладываем собранные инсталляторы куда-нибудь в общедоступное место (Google Drive, например, только не забываем расшарить)
