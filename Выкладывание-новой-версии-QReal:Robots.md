@@ -9,6 +9,7 @@
 * Пишем список изменений текущего релиза в https://github.com/qreal/qreal/blob/master/plugins/robots/editor/doc/changelog.txt
 * Продвигаем версию в документации (<https://github.com/qreal/qreal/blob/master/plugins/robots/editor/doc/html/version.js>), в коде (<https://github.com/qreal/qreal/blob/master/plugins/robots/robotsInterpreter/customizer.cpp>) и в метамодели
 (<https://github.com/qreal/qreal/blob/master/plugins/robots/editor/generated/robotsMetamodel.xml>)
+* Если новая версия нарушает обратную совместимость, не забываем написать автоматический конвертатор qrs-проектов, созданных на старой версии. Для этого нужно добавить в (<https://github.com/qreal/qreal/blob/trikSupportStage2/plugins/robots/interpreters/interpreterCore/src/managers/saveConvertionManager.cpp>) новый конвертатор, анналогичный уже написанным там, а также не забыть включить его в список в методе _converters()_ там же.
 * Собираем версию в конфигурации release (qmake CONFIG-=debug CONFIG+=release qrealRobots.pro && mingw32-make -j8)
 * Копируем nxt-tools из https://github.com/qreal/tools/tree/master/nxt-tools-windows в папку bin/nxt-tools
 * Убеждаемся, что концы строк в файле nxt-tools/uplad.sh в линуксовом стиле (\n), правим при необходимости (например, notepad++, search and replace \r\n на \n)
