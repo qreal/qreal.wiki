@@ -38,7 +38,7 @@
 * По возможности на новую функциональность должны быть юнит-тесты.
 * Релиз не может быть выпущен, если в багтрекере на данный майлстоун имеются открытые баги с приоритетом Critical.
 * Релиз должен включать список изменений, сформированный по списку выполненных задач.
-* Перед релизом версия продукта продвигается в документации (<https://github.com/qreal/qreal/blob/master/plugins/robots/editor/doc/html/version.js>), в коде (<https://github.com/qreal/qreal/blob/master/plugins/robots/robotsInterpreter/customizer.cpp>) и в каждой компоненте, версия которой изменилась (<https://github.com/qreal/qreal/blob/master/installer>)
+* Перед релизом версия продукта продвигается в документации (<https://github.com/qreal/qreal/blob/master/plugins/robots/editor/doc/html/version.js>), в коде (<https://github.com/qreal/qreal/blob/master/plugins/robots/robotsInterpreter/customizer.cpp>) и в каждой компоненте, версия которой изменилась (<https://github.com/qreal/qreal/blob/master/installer>, файлы packages/*/meta/package.xml)
 * Перед сборкой релиза необходимо убедиться, что концы строк в файле nxt-tools/uplad.sh в линуксовом стиле (\n), и поправить при необходимости. Иначе заливка программы на робот работать не будет. По умолчанию гит исправляет концы строк на стиль ОС, в которой он работает.
 * После выпуска релиза в гите на коммит, по которому собирался инсталлятор, ставится тэг с именем релиза.
 
