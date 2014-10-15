@@ -12,10 +12,10 @@
 * Если новая версия нарушает обратную совместимость, не забываем написать автоматический конвертатор qrs-проектов, созданных на старой версии. Для этого нужно добавить в (<https://github.com/qreal/qreal/blob/master/plugins/robots/interpreters/interpreterCore/src/managers/saveConvertionManager.cpp>) новый конвертатор, анналогичный уже написанным там, а также не забыть включить его в список в методе _converters()_ там же.
 * Собираем версию в конфигурации release (qmake CONFIG-=debug CONFIG+=release qrealRobots.pro && mingw32-make -j8)
 * Копируем nxt-tools из https://github.com/qreal/tools/tree/master/nxt-tools-windows в папку bin/nxt-tools
-* Убеждаемся, что концы строк в файле nxt-tools/uplad.sh в линуксовом стиле (\n), правим при необходимости (например, notepad++, search and replace \r\n на \n)
-* Запускаем сборку инсталлятора (https://github.com/qreal/qreal/blob/master/installer/buildRobots.bat), указывая скрипту как параметры номер собираемой версии и имя главного .exe-файла. Например, buildRobots 2.4.0 trikStudio.
-* Если всё хорошо, в папке installer должны появиться 4 собранных инсталлятора
-* Проверяем один из инсталляторов на чистой виртуалке: что QReal:Robots запускается и не содержит лишних кнопок на тулбаре.
+* Убеждаемся, что концы строк во всех файлах там в линуксовом стиле (\n), правим при необходимости (например, notepad++, search and replace \r\n на \n)
+* Запускаем сборку инсталлятора (https://github.com/qreal/qreal/blob/master/installer/build-trik-studio.sh и https://github.com/qreal/qreal/blob/master/installer/build-trik-studio-without-nxt-tools.sh), указывая скрипту как параметры путь до Qt (до директории, содержащей bin и lib) и путь до Qt Installer Framework (его папки bin), например, sh build-trik-studio.sh C:/tools/Qt/5.3/mingw482_32 C:/tools/QtIFW-1.5.0/bin. При этом sh (например, из поставки git) должен быть в PATH.
+* Если всё хорошо, в папке installer должны появиться 3 собранных инсталлятора, из них нужны только offline-версии.
+* Проверяем один из инсталляторов на чистой виртуалке: что TRIKStudio запускается и не содержит лишних кнопок на тулбаре.
 * Выкладываем собранные инсталляторы куда-нибудь в общедоступное место (Google Drive, например, только не забываем расшарить)
 * Правим https://github.com/qreal/tools/blob/master/siteScripts/downloadCounter.html, добавляя в массив linksMap ссылки на новые инсталляторы, по аналогии с уже существующими
 * Меняем ссылку linksMap["latest"] или linksMap["experimental"] там же
