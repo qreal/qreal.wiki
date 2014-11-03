@@ -1,18 +1,15 @@
 Для этого требуется:
 * Исходники QReal и nxt-tools (репозитории https://github.com/qreal/qreal и https://github.com/qreal/tools)
-* BitRock InstallBuilder (http://installbuilder.bitrock.com/download-installbuilder-for-qt-step-2.html, качать BitRock InstallBuilder 8 for Qt - Professional)
-* Лицензия для BitRock InstallBuilder, которую нам любезно предоставили его разработчики (попросить у Знающих Людей)
-* Интерпретатор F# (если установлена Visual Studio 2010 и выше, то он и так есть, где-нибудь вроде "C:\Program Files (x86)\Microsoft SDKs\F#\3.0\Framework\v4.0"), если нет, http://research.microsoft.com/en-us/projects/fsharp/
-* Исполняемые файлы BitRock InstallBuilder и интерпретатора F# должны быть в путях (например, папки "C:\Program Files (x86)\BitRock InstallBuilder for Qt 8.5.1\bin" и "C:\Program Files (x86)\Microsoft SDKs\F#\3.0\Framework\v4.0"
+* Дистрибутив Qt Installer Framework, который можно скачать с http://qt-project.org/downloads (Other downloads)
 
 Порядок действий:
 * Пишем список изменений текущего релиза в https://github.com/qreal/qreal/blob/master/plugins/robots/editor/doc/changelog.txt
 * Продвигаем версию в документации (<https://github.com/qreal/qreal/blob/master/plugins/robots/editor/doc/html/version.js>), в коде (<https://github.com/qreal/qreal/blob/master/plugins/robots/interpreters/interpreterCore/src/customizer.cpp#L27>) и в метамодели
 (<https://github.com/qreal/qreal/blob/master/plugins/robots/editor/generated/robotsMetamodel.xml>)
-* Если новая версия нарушает обратную совместимость, не забываем написать автоматический конвертатор qrs-проектов, созданных на старой версии. Для этого нужно добавить в (<https://github.com/qreal/qreal/blob/master/plugins/robots/interpreters/interpreterCore/src/managers/saveConvertionManager.cpp>) новый конвертатор, анналогичный уже написанным там, а также не забыть включить его в список в методе _converters()_ там же.
+* Если новая версия нарушает обратную совместимость, не забываем написать автоматический конвертатор qrs-проектов, созданных на старой версии. Для этого нужно добавить в (<https://github.com/qreal/qreal/blob/master/plugins/robots/interpreters/interpreterCore/src/managers/saveConvertionManager.cpp>) новый конвертатор, аналогичный уже написанным там, а также не забыть включить его в список в методе _converters()_ там же.
 * Собираем версию в конфигурации release (qmake CONFIG-=debug CONFIG+=release qrealRobots.pro && mingw32-make -j8)
-* Копируем nxt-tools из https://github.com/qreal/tools/tree/master/nxt-tools-windows в папку bin/nxt-tools
-* Убеждаемся, что концы строк во всех файлах там в линуксовом стиле (\n), правим при необходимости (например, notepad++, search and replace \r\n на \n)
+* Копируем nxt-tools из какой-нибудь старой версии TRIKStudio в папку bin/nxt-tools
+* Убеждаемся, что концы строк во всех файлах там в линуксовом стиле (\n)
 * Запускаем сборку инсталлятора (https://github.com/qreal/qreal/blob/master/installer/build-trik-studio.sh и https://github.com/qreal/qreal/blob/master/installer/build-trik-studio-without-nxt-tools.sh), указывая скрипту как параметры путь до Qt (до директории, содержащей bin и lib) и путь до Qt Installer Framework (его папки bin), например, sh build-trik-studio.sh C:/tools/Qt/5.3/mingw482_32 C:/tools/QtIFW-1.5.0/bin. При этом sh (например, из поставки git) должен быть в PATH.
 * Если всё хорошо, в папке installer должны появиться 3 собранных инсталлятора, из них нужны только offline-версии.
 * Проверяем один из инсталляторов на чистой виртуалке: что TRIKStudio запускается и не содержит лишних кнопок на тулбаре.
