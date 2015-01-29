@@ -34,3 +34,4 @@
   * Можно поменять папку, где хранятся темплейты под новое устройство, переопределив в генераторе метод variableTemplatePath класса DeviceVariables, по образу и подобию https://github.com/qreal/qreal/blob/master/plugins/robots/generators/trik/trikGeneratorBase/src/parts/trikDeviceVariables.cpp
 * Дописываем вновь созданный темплейт в templates.qrc 
 * Если в темплейте используется порт, к которому подключено устройство (метка @@PORT@@), то, скорее всего, имя порта из внутреннего надо отконвертить к тому, который понимается выбранным для генерации рантаймом. Это делается описанием темплейта в папке templates/ports с именем файла, совпадающим с именем порта, который надо отконвертить, и содержанием, соответствующим отконверченному значению (см. PortNameConverter::convert). См., например, https://github.com/qreal/qreal/tree/master/plugins/robots/generators/nxt/nxtOsekCGenerator/templates/ports 
+  * Опять-таки, не забываем добавить новые темплейты в templates.qrc
