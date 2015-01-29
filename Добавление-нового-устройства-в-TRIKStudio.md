@@ -6,7 +6,7 @@
 
 ## Добавление нового устройства
 
-## В модель робота
+### Описание устройства
 * Понять, на что из иерархии устройств из InterpreterBase или устройств для конкретного конструктора больше похоже добавляемое устройство. Существующие устройства смотреть здесь:
   * InterpreterBase --- https://github.com/qreal/qreal/tree/master/plugins/robots/interpreters/interpreterBase/include/interpreterBase/robotModel/robotParts
   * ТРИК --- https://github.com/qreal/qreal/tree/master/plugins/robots/interpreters/trikKitInterpreter/src/robotModel/parts
@@ -21,14 +21,14 @@
   * addAllowedConnection принимает структуру PortInfo, в которой задаётся имя порта для нового устройства, сенсорная переменная, ему соответствующая и прочие полезные штуки, а также список устройств, которые могут быть подключены к порту
   * Методы наподобие https://github.com/qreal/qreal/blob/master/plugins/robots/interpreters/trikKitInterpreter/src/robotModel/trikRobotModelBase.cpp#L117 нужны для того, чтобы писать меньше кода, когда надо сослаться в модели на устройство по его DeviceInfo (например, в методе createDevice), считается хорошим тоном описать такой метод для нового устройства, но не обязательно.
 
-## В модель робота
+### Добавление в модель робота
 
 Если планируется поддержать устройство в режиме интерпретации или в двумерной модели.
 * реализовать интерфейс для реального робота и для двумерной модели (или либо для одного, либо для другого). Например, для реального робота ТРИК реализация добавляется сюда: https://github.com/qreal/qreal/tree/master/plugins/robots/interpreters/trikKitInterpreter/src/robotModel/real/parts. Реализация должна обеспечивать взаимодействие с соответствующим устройством реального робота в режиме интерпретации (по USB/Bluetooth/WiFi, в зависимости от возможностей конструктора).
 * Прописать написанную реализацию в метод createDevice модели робота, для которой эта реализация писалась. Например, в случае с ТРИК, сюда: https://github.com/qreal/qreal/blob/master/plugins/robots/interpreters/trikKitInterpreter/src/robotModel/real/realRobotModelBase.cpp#L68
   * Для реальной модели ТРИК значения датчиков обновляются через службу телеметрии --- на робот шлётся запрос вида "sensor: <имя порта>". Так что для корректной работы нового датчика нужна поддержка в телеметрии в рантайме.
 
-## Сенсорную переменную в генератор
+### Генерация сенсорной переменной
 Если требуется, чтобы генерировался код на текстовом языке для использования сенсорной переменной.
 * Создаём в папке templates папки нужным с генератором для нужного конструктора в подпапке sensors темплейт для генерации сенсорной переменной, который должен называться так же, как имя нового устройства. Например, https://github.com/qreal/qreal/blob/master/plugins/robots/generators/trik/trikQtsGenerator/templates/sensors/infrared.t
   * Можно поменять папку, где хранятся темплейты под новое устройство, переопределив в генераторе метод variableTemplatePath класса DeviceVariables, по образу и подобию https://github.com/qreal/qreal/blob/master/plugins/robots/generators/trik/trikGeneratorBase/src/parts/trikDeviceVariables.cpp
