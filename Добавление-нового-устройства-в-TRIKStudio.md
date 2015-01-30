@@ -35,3 +35,11 @@
 * Дописываем вновь созданный темплейт в templates.qrc 
 * Если в темплейте используется порт, к которому подключено устройство (метка @@PORT@@), то, скорее всего, имя порта из внутреннего надо отконвертить к тому, который понимается выбранным для генерации рантаймом. Это делается описанием темплейта в папке templates/ports с именем файла, совпадающим с именем порта, который надо отконвертить, и содержанием, соответствующим отконверченному значению (см. PortNameConverter::convert). См., например, https://github.com/qreal/qreal/tree/master/plugins/robots/generators/nxt/nxtOsekCGenerator/templates/ports 
   * Опять-таки, не забываем добавить новые темплейты в templates.qrc
+
+### Добавление нового блока
+Если хочется работать с устройством не только через сенсорные переменные.
+* Прописываем блок в метамодель визуального языка по аналогии с другими блоками, тут: https://github.com/qreal/qreal/blob/master/plugins/robots/editor/generated/robotsMetamodel.xml
+* Не забываем добавить новый блок в палитру, https://github.com/qreal/qreal/blob/master/plugins/robots/editor/generated/robotsMetamodel.xml#L2673
+* Дописываем создание блока в фабрику блоков соответствующего конструктора, например, для ТРИК: https://github.com/qreal/qreal/blob/master/plugins/robots/interpreters/trikKitInterpreter/src/blocks/trikBlocksFactory.cpp#L36. Если поддерживать блок в режиме интерпретации или в 2д-модели не нужно, достаточно возвращать экземпляр qReal::interpretation::blocks::EmptyBlock --- на палитру блок попадёт, интерпретатор будет его игнорировать, но генератор использовать сможет.
+* Дописываем блок как поддерживаемый в нужные модели (реальный робот или двумерная модель), сюда: https://github.com/qreal/qreal/blob/master/plugins/robots/interpreters/trikKitInterpreter/src/blocks/trikBlocksFactory.cpp#L131
+* Если в какой-то из моделей блок не должен быть доступен, его можно показывать в палитре серым цветом, прописав его имя сюда: https://github.com/qreal/qreal/blob/master/plugins/robots/interpreters/trikKitInterpreter/src/blocks/trikBlocksFactory.cpp#L197
