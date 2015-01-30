@@ -20,6 +20,7 @@
 * Прописать вновь описанное устройство в модель робота, в конструктор, по аналогии с https://github.com/qreal/qreal/blob/master/plugins/robots/interpreters/trikKitInterpreter/src/robotModel/trikRobotModelBase.cpp#L27. 
   * addAllowedConnection принимает структуру PortInfo, в которой задаётся имя порта для нового устройства, сенсорная переменная, ему соответствующая и прочие полезные штуки, а также список устройств, которые могут быть подключены к порту
   * Методы наподобие https://github.com/qreal/qreal/blob/master/plugins/robots/interpreters/trikKitInterpreter/src/robotModel/trikRobotModelBase.cpp#L117 нужны для того, чтобы писать меньше кода, когда надо сослаться в модели на устройство по его DeviceInfo (например, в методе createDevice), считается хорошим тоном описать такой метод для нового устройства, но не обязательно.
+* Новую сенсорную переменную, если она есть, надо описать в документации соответствующего конструктора, например, для ТРИК, здесь: https://github.com/qreal/qreal/blob/master/plugins/robots/editor/doc/html/trik.html#L287
 
 ### Добавление в модель робота
 
