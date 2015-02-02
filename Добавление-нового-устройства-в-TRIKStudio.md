@@ -44,5 +44,11 @@
 * Дописываем создание блока в фабрику блоков соответствующего конструктора, например, для ТРИК: https://github.com/qreal/qreal/blob/master/plugins/robots/interpreters/trikKitInterpreter/src/blocks/trikBlocksFactory.cpp#L36. Если поддерживать блок в режиме интерпретации или в 2д-модели не нужно, достаточно возвращать экземпляр qReal::interpretation::blocks::EmptyBlock --- на палитру блок попадёт, интерпретатор будет его игнорировать, но генератор использовать сможет.
 * Дописываем блок как поддерживаемый в нужные модели (реальный робот или двумерная модель), например (для ТРИК), сюда: https://github.com/qreal/qreal/blob/master/plugins/robots/interpreters/trikKitInterpreter/src/blocks/trikBlocksFactory.cpp#L131
 * Если в какой-то из моделей блок не должен быть доступен, его можно показывать в палитре серым цветом, прописав его имя, например (для ТРИК), сюда: https://github.com/qreal/qreal/blob/master/plugins/robots/interpreters/trikKitInterpreter/src/blocks/trikBlocksFactory.cpp#L197
-* Собираем редактор и переводим тексты для новых блоков, делая lupdate на https://github.com/qreal/qreal/blob/master/plugins/robots/editor/generated/translations.pro, затем linguist на обновлённую .ts-ку.
+* Собираем редактор и переводим тексты для новых блоков, делая lupdate на https://github.com/qreal/qreal/blob/master/plugins/robots/editor/generated/translations.pro, затем linguist на обновлённую .ts-ку. Не забываем собрать qrtranslations.pro, чтобы увидеть изменения в переводах.
 * Дописываем новые блоки в документацию, например, для ТРИК, сюда: https://github.com/qreal/qreal/blob/master/plugins/robots/editor/doc/html/trik.html#L48
+
+### Поддержка блока в генераторе
+* Добавляем класс-генератор, соответствующий блоку, к набору простых генераторов нужного конструктора. Например, для ТРИК это https://github.com/qreal/qreal/tree/master/plugins/robots/generators/trik/trikGeneratorBase/src/simpleGenerators
+* Добавить соответствующие темплейты, на которые ссылаются вновь написанные генераторы. Не забыть добавить их в templates.qrc. Обратите внимание, что если класс-генератор пишется обычно для всего конструктора целиком, то темплейты пишутся для каждого целевого языка отдельно. 
+  * Если в одном из целевых языков добавляемая функциональность не поддерживается (например, в ТРИК на F# нет Mailbox-ов), то надо добавить пустые шаблоны.
+* Дописываем новые генераторы в фабрику для соответствующего конструктора. Например, в ТРИК это https://github.com/qreal/qreal/blob/master/plugins/robots/generators/trik/trikGeneratorBase/src/trikGeneratorFactory.cpp#L50
