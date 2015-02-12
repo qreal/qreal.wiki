@@ -9,7 +9,7 @@
 * Продвигаем версию trikRuntime в <https://github.com/trikset/trikRuntime/blob/master/trikKernel/include/trikKernel/version.h>
 * Собираем trikRuntime под архитектуру ARM в релизной конфигурации [по инструкции](https://github.com/trikset/trikRuntime/wiki/%D0%A1%D0%B1%D0%BE%D1%80%D0%BA%D0%B0-trikRuntime)
 * Запаковываем результат сборки в .tar.gz-архив, выполнив команду `tar cvfzh trikRuntime.tar.gz *` из папки с результатами сборки (`bin/arm-release/`)
-* Коммитим и пушим получившийся архив в репозиторий [trik-runtime-builds](https://github.com/qreal/trik-runtime-builds)
+* Коммитим и пушим получившийся архив в репозиторий [trik-runtime-builds](https://github.com/qreal/trik-runtime-builds) с комментарием вида, например, v3.0.0-rc2.
 * Пишем список изменений текущего релиза в https://github.com/qreal/qreal/blob/master/plugins/robots/editor/doc/changelog.txt
 * Продвигаем версию TRIKStudio в документации (<https://github.com/qreal/qreal/blob/master/plugins/robots/editor/doc/html/version.js>), в коде (<https://github.com/qreal/qreal/blob/master/plugins/robots/interpreters/interpreterCore/src/customizer.cpp#L27>) и в метамодели
 (<https://github.com/qreal/qreal/blob/master/plugins/robots/editor/generated/robotsMetamodel.xml>)
