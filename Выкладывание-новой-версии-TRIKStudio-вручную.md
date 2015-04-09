@@ -2,7 +2,7 @@
 * Исходники QReal (репозиторий https://github.com/qreal/qreal) и trikRuntime (репозиторий https://github.com/trikset/trikRuntime).
 * Возможность собрать QReal под Windows, а trikRuntime --- под Linux с установленным TRIK-SDK (подробности [здесь](https://github.com/trikset/trikRuntime/wiki/%D0%A1%D0%B1%D0%BE%D1%80%D0%BA%D0%B0-trikRuntime)), для сборки trikRuntime подойдёт девелоперская виртуалка, которую можно взять [отсюда](http://195.19.241.150/packages/updates/vm-sdk/)
 * Доступ к гитхабовским репозиториям [trik-runtime-builds](https://github.com/qreal/trik-runtime-builds) и [nxt-tools](https://github.com/qreal/nxt-tools) (убедитесь, что доступ не заблокирован Роскомнадзором)
-* Дистрибутив Qt Installer Framework 1.6.0, взять его можно [здесь (версия для Windows)](https://docs.google.com/uc?id=0B-NmiVtuyhyiZE5aVXd4TmJ4aGM) и [здесь (для Linux)](https://drive.google.com/uc?id=0B-NmiVtuyhyiektBcXNWMjhneDQ).
+* Дистрибутив Qt Installer Framework >= 2.0.
 
 ## Порядок действий
 ### Версии и сборка
