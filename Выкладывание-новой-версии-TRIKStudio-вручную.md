@@ -11,8 +11,8 @@
 * Запаковываем результат сборки в .tar.gz-архив, выполнив команду `tar cvfzh trikRuntime.tar.gz *` из папки с результатами сборки (`bin/arm-release/`)
 * Коммитим и пушим получившийся архив в репозиторий [trik-runtime-builds](https://github.com/qreal/trik-runtime-builds) с комментарием вида, например, v3.0.0-rc2.
 * Пишем список изменений текущего релиза в https://github.com/qreal/qreal/blob/master/plugins/robots/editor/doc/changelog.txt
-* Продвигаем версию TRIKStudio в документации (<https://github.com/qreal/qreal/blob/master/plugins/robots/editor/doc/html/version.js>), в коде (<https://github.com/qreal/qreal/blob/master/plugins/robots/interpreters/interpreterCore/src/customizer.cpp#L27>) и в метамодели
-(<https://github.com/qreal/qreal/blob/master/plugins/robots/editor/generated/robotsMetamodel.xml>)
+* Продвигаем версию TRIKStudio в документации (<https://github.com/qreal/qreal/blob/master/plugins/robots/editor/doc/html/version.js>), в коде (<https://github.com/qreal/qreal/blob/master/plugins/robots/interpreters/interpreterCore/src/customizer.cpp#L27>), в метамодели
+(<https://github.com/qreal/qreal/blob/master/plugins/robots/editor/generated/robotsMetamodel.xml>) и в инсталляторе (во всех релевантных файлах из <https://github.com/qreal/qreal/tree/master/installer/config>, должно быть три штуки)
 * Продвигаем требуемую версию TRIKRuntime в (<https://github.com/qreal/qreal/blob/master/plugins/robots/utils/include/utils/requiredVersion.h>)
 * Если новая версия нарушает обратную совместимость, не забываем написать автоматический конвертатор qrs-проектов, созданных на старой версии. Для этого нужно добавить в (<https://github.com/qreal/qreal/blob/master/plugins/robots/interpreters/interpreterCore/src/managers/saveConvertionManager.cpp>) новый конвертатор, аналогичный уже написанным там, а также не забыть включить его в список в методе _converters()_ там же.
 * Собираем версию в конфигурации release (qmake CONFIG-=debug CONFIG+=release qrealRobots.pro && mingw32-make -j8)
