@@ -60,13 +60,3 @@
 * [[Жизненный цикл релиза TRIKStudio]]
 * [[Выкладывание новой версии TRIKStudio вручную]]
 * [[Выкладывание новой версии TRIKStudio автоматизировано]]
-
-***
-
-[QReal:Reports (сборка под Windows, версия 1.0.0)](https://github.com/qreal/qreal/wiki/QRealReports-1.0.0-windows-installer.exe)  
-[QReal:Robots (сборка под Windows, версия 2.0.0-RC4)](https://github.com/qreal/qreal/wiki/QRealRobots-2.0.0-RC4-windows-installer.exe)  
-[QReal:Robots (сборка под Windows, версия 1.9.4)](https://github.com/qreal/qreal/wiki/QRealRobots-1.9.4-windows-installer.exe)  
-[QReal:Robots (сборка под Linux, версия 1.0.2)](https://github.com/qreal/qreal/wiki/QReal-Robots-1.0.2.tar.gz)  
-[QReal:Robots (сборка под Linux x64, версия 1.0.2)](https://github.com/qreal/qreal/wiki/QReal-Robots-1.0.2-x64.tar.gz)  
-[QReal:Robots (сборка под Windows, версия 1.0.1)](https://github.com/qreal/qreal/wiki/QReal-Robots-1.0.1.zip)  
- 
