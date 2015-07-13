@@ -14,9 +14,9 @@
 
 2. Опциональный шаг - установка [VirtualBox](https://www.virtualbox.org/) и установка и настройка [VirtualBox SDK](http://download.virtualbox.org/virtualbox/vboxsdkdownload.html). Второе требует регистрации питоновских библиотек (https://forums.virtualbox.org/viewtopic.php?f=7&t=47712). Общение с виртуальными машинами будет производиться над XPCOM.
 
-3. Готовые скрипты сборки на виртуальной машине требуют наличия определенным образом настроенного дистрибутива, уже поставленного на виртуальную машину. Разработчики уже имеют набор готовых к сборке образов дисков виртуальных машин различных операционных систем. На данный момент это [Ubuntu 14.04 (32 бита)](https://mega.co.nz/#!rpQB2BRS!gansvR4bflk-toqFBMRCQUUkYhEjq5eQNGbln2kgjW8), 
-[Ubuntu 14.04 (64 бита)](https://mega.co.nz/#!fxplBSgK!AxPeD1ljW9eiJigadaTIXANnnn3auzWyuY5vLqH0kFw) и
-[Windows 8.1](https://mega.co.nz/#!GogyyI5T!r0MGPscgZcvi9vVS7FP5GUZTLWk03pSE5yIP3R3X_RM).
+3. Готовые скрипты сборки на виртуальной машине требуют наличия определенным образом настроенного дистрибутива, уже поставленного на виртуальную машину. Разработчики уже имеют набор готовых к сборке образов дисков виртуальных машин различных операционных систем. На данный момент это [Ubuntu 14.04 (32 бита)](https://mega.co.nz/#!jhInVZZT!T1PAqSK4eKsQdeaSCegGSBgpygjHtlHBimijcu10eI0), 
+[Ubuntu 14.04 (64 бита)](https://mega.co.nz/#!zlJSTJRA!T7oWv5tM0ndE6p8AEZvxTaNVk7m29p9CmvKABdo-DUo) и
+[Windows 8.1](https://mega.co.nz/#!itRngYDY!_BwoZmZiDnFG0tqpX9y3HUlp41Vzro6Cqd5cf6Socek).
 
 4. Для выкладывания на Google Drive нужна утилита _curl_, имеющаяся во всех дистрибутивах или репозиториях дистрибутивов.
 
