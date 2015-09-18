@@ -1,6 +1,7 @@
 В QReal существует модуль ScriptAPI, предоставляющий доступ к графическим элементам системы.
 
 На его базе написана тестирующая система, оформленная в стиле gtest. класс QRealGuiTests наследуется от GTest, реализует возможность запускать на каждый тест свой mainWindow c особыми параметрами для GUI-тестирования. QRealGuiTests использует ScriptAPI для работы с элементами из скриптов. Тестовый скрипт запускается методом `void run(string testname);` Рекомендуется на каждый `TEST_F()`, `TEST()` использовать один `run()`. Можно подключать общие для многих скриптов файлы (!) до запуска "основного" скрипта, содержащие часто используемые методы или инициализирующие часто используемые переменные.  
+
 Для тестовых проверок в скриптах добавлены некоторые методы:   
 
 `void assert(bool state);` // (if false throws an exception in a script); критический;  
@@ -18,11 +19,11 @@ var len = utils.length(list);  `
 
 Есть возможность вызывать отложенные методы. В ScriptAPI реализован метод invokeLater, который принимает в качестве параметров объект, название функции с параметрами, время. Объектом, к примеру может быть тот же Utils: 
 
-`function clickButtonLater(dialogName, type, text, mces) {`
-    `invokeLater(utils, "clickButton", dialogName, type, text, mces);`
-`}`
-`// Отменить вызов диалога (виджета) "Save" через 1 секунду`
-`clickButtonLater("Save", "QPushButton", "Cancel", 1000);`
+`function clickButtonLater(dialogName, type, text, mces) {`  
+    `    invokeLater(utils, "clickButton", dialogName, type, text, mces);`  
+`}`  
+`// Отменить вызов диалога (виджета) "Save" через 1 секунду`  
+`clickButtonLater("Save", "QPushButton", "Cancel", 1000);`  
 
 Для отладки можно подключать TestAgent к скриптовому движку в методе SetUp(), достаточно раскомментировать соответствующий метод типа setAgent(agent).
 
