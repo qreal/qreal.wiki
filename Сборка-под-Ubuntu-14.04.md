@@ -1,7 +1,13 @@
 # Сборка под Ubuntu 14.04
 Что требуется сделать, чтобы настроить рабочее окружение, получить и собрать QReal с чистой Ubuntu 14.04.
 ## Установка необходимых пакетов
-* качаем и устанавливаем версию Qt с www.qt.io/download-open-source/. Не забываем выбрать 32-бит или 64-бит в зависимости от операционной системы. В установщике надо отметить последнюю версию Qt и модули Qt Script и Qt Multimedia.
+* Ставим g++ 4.9.2, потому как в репозитории Ubuntu 14.04 лежит g++ 4.8.2, с которым QReal не соберётся.
+  * sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+  * apt-get update
+  * sudo apt-get install g++-4.9
+  * sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.9 50
+  * sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.9 50
+* качаем и устанавливаем версию Qt с www.qt.io/download-open-source/. В установщике надо отметить последнюю версию Qt и модули Qt Script и Qt Multimedia.
 * sudo apt-get install libgl1-mesa-dev --- реализация OpenGL, нужна самой Qt, но может не поставиться автоматом.
 
 ## Получение и сборка проекта
