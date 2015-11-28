@@ -3,7 +3,7 @@
 ## Установка необходимых пакетов
 * Ставим g++ 4.9.2, потому как в репозитории Ubuntu 14.04 лежит g++ 4.8.2, с которым QReal не соберётся.
   * sudo add-apt-repository ppa:ubuntu-toolchain-r/test
-  * apt-get update
+  * sudo apt-get update
   * sudo apt-get install g++-4.9
   * sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.9 50
   * sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.9 50
