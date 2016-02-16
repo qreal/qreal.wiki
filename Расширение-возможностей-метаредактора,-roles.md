@@ -16,7 +16,7 @@
 ## Xml-представление
 Если говорить о том, как будут представляться роли в xml, то получится, что для каждого элемента типа edge будет наблюдаться примерно следующее
 
-		`<beginRole arrowType="no_arrow"/>`
+		<beginRole arrowType="no_arrow"/>
 
 			`<property name="ex" type="int" defaultValue="123" />`
 
