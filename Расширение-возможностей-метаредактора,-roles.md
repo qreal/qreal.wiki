@@ -27,6 +27,7 @@
                     </property>
                 </properties>
             </role>
+            ...
 	</nonGraphicTypes>
  	...
  	<logic>
