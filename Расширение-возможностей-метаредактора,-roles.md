@@ -14,17 +14,26 @@
 Причем как и в сущности, отвечающие за роли, так и в сущности, отвечающие за связи, вкладываются property из группы для edge. 
 
 ## Xml-представление
-Если говорить о том, как будут представляться роли в xml, то получится, что для каждого элемента типа edge в разделе logic будет наблюдаться примерно следующее:
+Если говорить о том, как будут представляться роли в xml, то будет наблюдаться примерно следующее:
 
-	<beginRole arrowType="no_arrow"/>
-
-		<property name="ex" type="int" defaultValue="123" />
-
-		...
-
-	</beginRole>
-
-	<endRole> ... </endRole>
+	<nonGraphicTypes>
+            <role name="role1" arrowType="filled_arrow">
+                <properties>
+                    <property displayedName="propertyForRole" type="int" name="roleProp">
+                        <default>1</default>
+                    </property>
+                    <property displayedName="propForString" type="string" name="prop2">
+                        <default>ololo</default>
+                    </property>
+                </properties>
+            </role>
+	</nonGraphicTypes>
+ 	...
+ 	<logic>
+	    <beginRole role="role1"/>
+	    <endRole role="role2"/>
+ 	    ...
+ 	</logic>
 
 ##Миграция существующих метамоделей
 В связи с тем, что больше не будет associations, и кроме того, много информации будет присутствовать в ролях, то для корректной работы в существующие метамодели будет необходимо добавить роли и указать в них соответствующие параметры для каждой метамодели.
