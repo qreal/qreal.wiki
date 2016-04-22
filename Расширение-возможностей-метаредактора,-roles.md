@@ -19,11 +19,11 @@
 	<nonGraphicTypes>
             <role name="role1" arrowType="filled_arrow">
                 <properties>
-                    <property displayedName="propertyForRole" type="int" name="roleProp">
+                    <property displayedName="propertyForInt" type="int" name="property1">
                         <default>1</default>
                     </property>
-                    <property displayedName="propForString" type="string" name="prop2">
-                        <default>ololo</default>
+                    <property displayedName="propertyForString" type="string" name="property2">
+                        <default>hello</default>
                     </property>
                 </properties>
             </role>
