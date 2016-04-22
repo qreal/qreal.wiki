@@ -30,13 +30,17 @@
             ...
 	</nonGraphicTypes>
  	...
-	<edge name="Test">
-	...
- 	   <logic>
-	       <beginRole role="role1"/>
-	       <endRole role="role2"/>
- 	       ...
- 	   </logic>
-	</edge>
+	<graphicTypes>
+	    <edge name="Test">
+	    ...
+ 	        <logic>
+	   	    <beginRole role="role1"/>
+	            <endRole role="role2"/>
+ 	            ...
+ 	        </logic>
+	    </edge>
+	    ...
+	</graphicTypes>
+
 ##Миграция существующих метамоделей
 В связи с тем, что больше не будет associations, и кроме того, много информации будет присутствовать в ролях, то для корректной работы в существующие метамодели будет необходимо добавить роли и указать в них соответствующие параметры для каждой метамодели.
