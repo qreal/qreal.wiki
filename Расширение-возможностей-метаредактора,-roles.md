@@ -16,7 +16,6 @@
 ## Xml-представление
 Если говорить о том, как будут представляться роли в xml, то будет наблюдаться примерно следующее:
 
-	<nonGraphicTypes>
             <role name="role1" arrowType="filled_arrow">
                 <properties>
                     <property displayedName="propertyForInt" type="int" name="property1">
@@ -28,19 +27,12 @@
                 </properties>
             </role>
             ...
-	</nonGraphicTypes>
- 	...
-	<graphicTypes>
 	    <edge name="Test">
-	    ...
  	        <logic>
 	   	    <beginRole role="role1"/>
-	            <endRole role="role2"/>
- 	            ...
+	   	    <endRole role="role2"/>
  	        </logic>
 	    </edge>
-	    ...
-	</graphicTypes>
 
 ##Миграция существующих метамоделей
 В связи с тем, что больше не будет associations, и кроме того, много информации будет присутствовать в ролях, то для корректной работы в существующие метамодели будет необходимо добавить роли и указать в них соответствующие параметры для каждой метамодели.
