@@ -17,7 +17,7 @@
 # Настройка редактора Qt Creator в соответствии со стайлгайдом QReal.
 
 1. Откройте окно настроек (Tools -> Options...)
-2. Во вкладке _Text Editor_ -> _Behaviour_ в поле _Tab Policy_ выберите в списке _Tabs Only_, размер таба установите равным 4. В поле _Align continuation lines_ выберите _With Spaces_.
+2. Во вкладке _Text Editor_ -> _Behaviour_ в поле _Tab Policy_ выберите в списке _Tabs Only_, размер таба установите равным 4. В поле _Align continuation lines_ выберите _Not at All_.
 3. Во вкладке _C++_ -> _Code Style_ скопируйте конфигурацию Qt [built-in], дайте ей имя типа _Qt-with-tabs_. Выберите эту конфигурацию. Нажмите _Edit..._. В открывшемся окне повторите действия предыдущего шага.
 4. Во вкладке _C++_ -> _File Naming_ снимите галочку с пункта _Lower case file names_.
 5. Там же в поле _License template_ выберите файл _installer/licenses/license_template.txt_ от корня проекта.
